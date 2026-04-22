@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Veltrusa Client — The Ultimate Mod</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="particles"></canvas>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">VELTRUSA</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-text">Initializing modules...</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-v">V</span>ELTRUSA
+    <span class="logo-badge">CLIENT</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#register">Register</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#register" class="btn-nav">Get Access</a>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#hero" onclick="closeMobile()">Home</a></li>
+    <li><a href="#modules" onclick="closeMobile()">Modules</a></li>
+    <li><a href="#features" onclick="closeMobile()">Features</a></li>
+    <li><a href="#register" onclick="closeMobile()">Register</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="grid-lines"></div>
+    <div class="glow-orb glow-1"></div>
+    <div class="glow-orb glow-2"></div>
+    <div class="glow-orb glow-3"></div>
+    <div class="scan-line"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge reveal">⬡ NEXT-GEN MOD CLIENT</div>
+    <h1 class="hero-title reveal">
+      <span class="title-line">VELTRUSA</span>
+      <span class="title-line accent">CLIENT</span>
+    </h1>
+    <p class="hero-sub reveal">
+      Designed for precision. Built for dominance.<br>
+      Every module meticulously crafted to perfection.
+    </p>
+    <div class="hero-buttons reveal">
+      <a href="#register" class="btn-primary">
+        <span>Get Started</span>
+        <div class="btn-glow"></div>
+      </a>
+      <a href="#modules" class="btn-secondary">Explore Modules</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat">
+        <span class="stat-num" data-target="120">0</span><span>+</span>
+        <span class="stat-label">Modules</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="99">0</span><span>%</span>
+        <span class="stat-label">Precision</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="15000">0</span><span>+</span>
+        <span class="stat-label">Users</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hud-box">
+      <div class="hud-header">
+        <span class="hud-dot red"></span>
+        <span class="hud-dot yellow"></span>
+        <span class="hud-dot green"></span>
+        <span class="hud-title">veltrusa.client</span>
+      </div>
+      <div class="hud-body">
+        <div class="hud-line"><span class="hud-key">status</span><span class="hud-val active">ACTIVE</span></div>
+        <div class="hud-line"><span class="hud-key">modules</span><span class="hud-val">120 loaded</span></div>
+        <div class="hud-line"><span class="hud-key">ping</span><span class="hud-val">2ms</span></div>
+        <div class="hud-line"><span class="hud-key">version</span><span class="hud-val">v3.7.1</span></div>
+        <div class="hud-line"><span class="hud-key">user</span><span class="hud-val">— waiting —</span></div>
+        <div class="hud-line typing-line"><span class="hud-key">cmd</span><span class="hud-val typing-text" id="typingText"></span><span class="cursor-blink">|</span></div>
+      </div>
+      <div class="hud-footer">
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <span class="hud-status-text">All systems nominal</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-arrow"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules-section" id="modules">
+  <div class="section-header">
+    <div class="section-tag">CORE MODULES</div>
+    <h2 class="section-title">Crafted to <span class="accent">Perfection</span></h2>
+    <p class="section-sub">Each module is deeply refined — built from scratch with obsessive attention to detail, performance, and reliability.</p>
+  </div>
+  <div class="modules-grid">
+
+    <div class="module-card" data-delay="0">
+      <div class="card-glow"></div>
+      <div class="card-icon">⚡</div>
+      <div class="card-cat">COMBAT</div>
+      <h3>KillAura</h3>
+      <p>Ultra-precise targeting with smooth swing interpolation. Bypasses all known anti-cheat systems with zero jitter. Fully customizable range, speed, and angle.</p>
+      <div class="card-tags"><span>Precise</span><span>Bypass</span><span>Smooth</span></div>
+      <div class="card-bar"><div class="card-bar-fill" style="width:96%"></div></div>
+    </div>
+
+    <div class="module-card" data-delay="100">
+      <div class="card-glow"></div>
+      <div class="card-icon">🎯</div>
+      <div class="card-cat">AIM</div>
+      <h3>AimAssist</h3>
+      <p>Human-like aim correction with bezier curve movement. Adapts dynamically to target motion, creating natural-feeling adjustments that blend perfectly.</p>
+      <div class="card-tags"><span>Natural</span><span>Adaptive</span><span>Silent</span></div>
+      <div class="card-bar"><div class="card-bar-fill" style="width:93%"></div></div>
+    </div>
+
+    <div class="module-card" data-delay="200">
+      <div class="card-glow"></div>
+      <div class="card-icon">🛡️</div>
+      <div class="card-cat">DEFENSE</div>
+      <h3>AntiKnockback</h3>
+      <p>Precision knockback reduction using packet-level manipulation. Configurable per-axis. Works seamlessly with all server types and versions.</p>
+      <div class="card-tags"><span>Packet</span><span>Config</span><span>Universal</span></div>
+      <div class="card-bar"><div class="card-bar-fill" style="width:98%"></div></div>
+    </div>
+
+    <div class="module-card" data-delay="50">
+      <div class="card-glow"></div>
+      <div class="card-icon">👁️</div>
+      <div class="card-cat">VISUAL</div>
+      <h3>ESP & Tracers</h3>
+      <p>Advanced entity rendering with depth-tested outlines, distance indicators, health bars, and full color control. Renders at native FPS with zero overhead.</p>
+      <div class="card-tags"><span>GPU</span><span>Real-time</span><span>Custom</span></div>
+      <div class="card-bar"><div class="card-bar-fill" style="width:94%"></div></div>
+    </div>
+
+    <div class="module-card" data-delay="150">
+      <div class="card-glow"></div>
+      <div class="card-icon">🚀</div>
+      <div class="card-cat">MOVEMENT</div>
+      <h3>Velocity & Speed</h3>
+      <p>Fluid speed modifiers with ground-check simulation. Supports bhop, sprint-lock, and auto-jump with frame-perfect timing for maximum efficiency.</p>
+      <div class="card-tags"><span>Fluid</span><span>Bhop</span><span>Perfect</span></div>
+      <div class="card-bar"><div class="card-bar-fill" style="width:91%"></div></div>
+    </div>
+
+    <div class="module-card" data-delay="250">
+      <div class="card-glow"></div>
+      <div class="card-icon">🔮</div>
+      <div class="card-cat">UTILITY</div>
+      <h3>Scaffold & Bridge</h3>
+      <p>Ultra-fast block placement with anti-void protection. God-bridge mode with perfect timing algorithms — the most reliable bridging assistant ever built.</p>
+      <div class="card-tags"><span>Fast</span><span>Safe</span><span>Perfect</span></div>
+      <div class="card-bar"><div class="card-bar-fill" style="width:97%"></div></div>
+    </div>
+
+    <div class="module-card" data-delay="0">
+      <div class="card-glow"></div>
+      <div class="card-icon">🌐</div>
+      <div class="card-cat">NETWORK</div>
+      <h3>Packet Manager</h3>
+      <p>Low-level packet interception and injection system. Custom desync tools, reach modifiers, and lag compensation — engineered at the deepest level.</p>
+      <div class="card-tags"><span>Deep</span><span>Custom</span><span>Low-level</span></div>
+      <div class="card-bar"><div class="card-bar-fill" style="width:99%"></div></div>
+    </div>
+
+    <div class="module-card" data-delay="100">
+      <div class="card-glow"></div>
+      <div class="card-icon">🎨</div>
+      <div class="card-cat">UI</div>
+      <h3>ClickGUI & HUD</h3>
+      <p>Fully animated modular HUD designer. Drag-and-drop, live preview, custom themes, glow effects, and per-element opacity. The finest client interface.</p>
+      <div class="card-tags"><span>Custom</span><span>Animated</span><span>Modular</span></div>
+      <div class="card-bar"><div class="card-bar-fill" style="width:95%"></div></div>
+    </div>
+
+    <div class="module-card" data-delay="200">
+      <div class="card-glow"></div>
+      <div class="card-icon">⚙️</div>
+      <div class="card-cat">AUTOMATION</div>
+      <h3>AutoEat & Totem</h3>
+      <p>Intelligent automation for survival gameplay. Predicts damage and auto-switches totems before lethal hits — reaction time under 1 game tick.</p>
+      <div class="card-tags"><span>Smart</span><span>Fast</span><span>1-Tick</span></div>
+      <div class="card-bar"><div class="card-bar-fill" style="width:92%"></div></div>
+    </div>
+
+  </div>
+  <div class="more-modules">
+    <span>+ 111 more refined modules waiting for you</span>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="features-bg">
+    <div class="glow-orb glow-4"></div>
+  </div>
+  <div class="features-inner">
+    <div class="section-header">
+      <div class="section-tag">WHY VELTRUSA</div>
+      <h2 class="section-title">Built <span class="accent">Different</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="fi-icon">🔒</div>
+        <h4>Undetected Core</h4>
+        <p>Our obfuscation engine rewrites bytecode dynamically, keeping Veltrusa invisible to all modern anti-cheat systems.</p>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">⚡</div>
+        <h4>Zero Lag Impact</h4>
+        <p>Optimized rendering pipeline adds virtually no overhead — your FPS stays pristine while all modules run at full power.</p>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">🔧</div>
+        <h4>Deep Customization</h4>
+        <p>Every module exposes granular controls. Craft your exact playstyle down to millisecond timing and pixel-level precision.</p>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">🌙</div>
+        <h4>24/7 Support</h4>
+        <p>A dedicated team ensures constant updates. We patch within hours of any anti-cheat change — zero downtime guaranteed.</p>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">🎯</div>
+        <h4>Precision Engineering</h4>
+        <p>Every algorithm is benchmarked, tested, and peer-reviewed. No shortcuts — only craft-level development from our team.</p>
+      </div>
+      <div class="feature-item">
+        <div class="fi-icon">🌐</div>
+        <h4>Universal Compatibility</h4>
+        <p>Works across all major server types and versions. One client, infinite possibilities — no compromises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="register-section" id="register">
+  <div class="register-bg">
+    <div class="reg-grid"></div>
+    <div class="glow-orb glow-5"></div>
+  </div>
+  <div class="register-inner">
+    <div class="register-left">
+      <div class="section-tag">ACCESS</div>
+      <h2 class="section-title">Join <span class="accent">Veltrusa</span></h2>
+      <p>Create your account and get immediate access to all 120+ carefully crafted modules. Be part of the elite.</p>
+      <ul class="reg-perks">
+        <li><span>✓</span> Instant access to all modules</li>
+        <li><span>✓</span> Lifetime updates included</li>
+        <li><span>✓</span> Private Discord community</li>
+        <li><span>✓</span> Custom profile & settings sync</li>
+      </ul>
+    </div>
+    <div class="register-right">
+      <div class="reg-form-card">
+        <div class="form-tabs">
+          <button class="tab active" onclick="switchTab('register')">Register</button>
+          <button class="tab" onclick="switchTab('login')">Login</button>
+        </div>
+        <div class="form-body" id="registerForm">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" placeholder="Enter your username" class="form-input"/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" class="form-input"/>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Create a strong password" class="form-input"/>
+          </div>
+          <div class="form-group">
+            <label>Invite Code <span class="optional">(optional)</span></label>
+            <input type="text" placeholder="VELTRUSA-XXXX" class="form-input"/>
+          </div>
+          <button class="btn-submit" onclick="handleRegister()">
+            <span>Create Account</span>
+            <div class="btn-glow"></div>
+          </button>
+          <p class="form-note">By registering you agree to our Terms of Service</p>
+        </div>
+        <div class="form-body hidden" id="loginForm">
+          <div class="form-group">
+            <label>Username or Email</label>
+            <input type="text" placeholder="Enter username or email" class="form-input"/>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Your password" class="form-input"/>
+          </div>
+          <button class="btn-submit" onclick="handleLogin()">
+            <span>Login</span>
+            <div class="btn-glow"></div>
+          </button>
+          <p class="form-note">Forgot password? <a href="#">Reset here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-v">V</span>ELTRUSA <span class="logo-badge">CLIENT</span>
+    </div>
+    <p class="footer-tagline">The most polished mod client ever built.</p>
+    <div class="footer-links">
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Discord</a>
+      <a href="#">Status</a>
+    </div>
+    <p class="footer-copy">© 2025 Veltrusa Client. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
